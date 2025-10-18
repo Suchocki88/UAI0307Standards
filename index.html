@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>State Standards Alignment - Lesson 3.7</title>
+    <title>Lesson 3.7 Standards Alignment - Understanding AI</title>
     <style>
         * {
             margin: 0;
@@ -15,137 +15,117 @@
             line-height: 1.6;
             color: #333;
             background: #f5f5f5;
-            padding: 20px;
         }
         .container {
             max-width: 1200px;
             margin: 0 auto;
             background: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            height: 1600px;
-            overflow-y: auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
         }
         .header {
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
-            padding: 2rem;
-            border-radius: 8px 8px 0 0;
+            padding: 40px 30px;
         }
         .header h1 {
-            font-size: 1.8rem;
-            margin-bottom: 0.5rem;
+            font-size: 2.5em;
+            margin-bottom: 10px;
         }
         .subtitle {
-            font-size: 1rem;
+            font-size: 1.2em;
             opacity: 0.95;
         }
         .lesson-info {
-            display: inline-block;
-            background: rgba(255,255,255,0.2);
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            margin-top: 0.5rem;
-            font-size: 0.9rem;
+            font-size: 1em;
+            opacity: 0.9;
+            margin-top: 5px;
         }
         .content {
-            padding: 2rem;
+            padding: 40px;
         }
         .intro {
-            background: #e3f2fd;
-            padding: 1.5rem;
-            border-radius: 5px;
-            margin-bottom: 2rem;
-            border-left: 4px solid #2196f3;
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #2196F3;
+            margin-bottom: 30px;
         }
         .intro p {
-            margin-bottom: 10px;
+            margin: 10px 0;
         }
         .standards-selector {
+            margin-bottom: 30px;
             background: white;
-            padding: 20px;
-            margin-bottom: 20px;
+            padding: 25px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         .standards-selector label {
             display: block;
+            font-weight: 600;
             margin-bottom: 10px;
             color: #667eea;
             font-size: 1.1em;
-            font-weight: 600;
         }
         .standards-selector select {
             width: 100%;
             padding: 12px;
-            font-size: 1em;
             border: 2px solid #667eea;
             border-radius: 5px;
-            background: white;
+            font-size: 1em;
             cursor: pointer;
-            transition: border-color 0.3s;
-        }
-        .standards-selector select:hover {
-            border-color: #764ba2;
-        }
-        .standards-selector select:focus {
-            outline: none;
-            border-color: #764ba2;
-            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
         }
         .standards-content {
             display: none;
-            animation: fadeIn 0.3s;
         }
         .standards-content.active {
             display: block;
         }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
         .standard-section {
-            background: white;
-            padding: 25px;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border-left: 4px solid #667eea;
+            margin-bottom: 40px;
         }
         .standard-section h2 {
             color: #667eea;
-            margin-bottom: 15px;
-            font-size: 1.5em;
+            font-size: 2em;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
         }
         .standard-section h3 {
             color: #764ba2;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 1.2em;
-        }
-        .standard-item {
-            background: #f9f9f9;
-            padding: 15px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border-left: 3px solid #9c27b0;
-        }
-        .standard-code {
-            font-weight: 600;
-            color: #764ba2;
-            font-size: 0.95em;
-        }
-        .standard-description {
-            margin-top: 8px;
-            color: #555;
+            font-size: 1.5em;
+            margin: 30px 0 15px 0;
         }
         .alignment-note {
             background: #fff3e0;
-            padding: 15px;
+            padding: 20px;
             border-radius: 5px;
             border-left: 4px solid #ff9800;
-            margin-top: 15px;
+            margin: 20px 0;
             font-style: italic;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #667eea;
+        }
+        .standard-code {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 3px;
+            font-weight: bold;
+            font-size: 0.95em;
+            margin-bottom: 10px;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin: 12px 0;
+            color: #555;
+            font-size: 1.05em;
         }
         .lesson-mapping {
             background: #e8f5e9;
@@ -155,6 +135,13 @@
         }
         .lesson-mapping strong {
             color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
         }
         .print-button {
             position: fixed;
@@ -182,20 +169,31 @@
             }
         }
     </style>
+    <script>
+        function showStandards(value) {
+            var contents = document.getElementsByClassName('standards-content');
+            for (var i = 0; i < contents.length; i++) {
+                contents[i].classList.remove('active');
+            }
+            if (value) {
+                document.getElementById(value).classList.add('active');
+            }
+        }
+    </script>
 </head>
 <body>
     <div class="container">
         <div class="header">
             <h1>State Standards Alignment</h1>
             <div class="subtitle">Understanding AI: A Conceptual Approach</div>
-            <div class="lesson-info">Chapter 3, Lesson 3.7: Reflecting on Quality and Context</div>
+            <div class="lesson-info">Chapter 3, Lesson 3.7: The Reality Behind AI</div>
         </div>
 
         <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
 
         <div class="content">
             <div class="intro">
-                <p><strong>Lesson 3.7</strong> is a Discussion Day where students synthesize learning from Lessons 3.5 (Recognizing Good Output) and 3.6 (AI Whispering Your Creativity). Through structured discussion protocols including think-pair-share, students develop metacognitive awareness of their "editorial voice," connect context decisions to quality evaluation, and build shared understanding through collaborative reflection. This synthesis-focused lesson aligns with multiple state and national standards through speaking and listening skills, critical thinking, metacognitive reflection, and collaborative knowledge construction.</p>
+                <p><strong>Lesson 3.7</strong> is a Discussion Day where students discover that the evaluation work they performed in Lesson 3.5 is actual labor done by thousands of people globally through Reinforcement Learning from Human Feedback (RLHF). Students explore the formula <strong>"AI = Mathematics + Human Labor"</strong> and engage with complex ethical questions about global labor practices, economic exploitation, working conditions, the paradox of workers training their replacements, who benefits from AI development, whose labor and values shape AI systems, and responsibilities of companies, users, and policymakers. This lesson develops critical consciousness about technology, labor, and global power structures while connecting these realities to students' own developing editorial judgment skills.</p>
             </div>
 
             <div class="standards-selector">
@@ -217,115 +215,143 @@
                     <option value="mississippi">Mississippi</option>
                     <option value="colorado">Colorado</option>
                     <option value="ccss">Common Core State Standards (CCSS) - ELA</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
                     <option value="iste">ISTE Standards for Students</option>
                     <option value="csta">CSTA K-12 Computer Science Standards</option>
                     <option value="c3">C3 Framework for Social Studies</option>
+                    <option value="career">Career and Technical Education Standards</option>
                 </select>
             </div>
 
-            <!-- Common Core Standards -->
-            <div id="ccss" class="standards-content">
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
                 <div class="standard-section">
-                    <h2>Common Core State Standards - English Language Arts</h2>
+                    <h2>C3 Framework for Social Studies State Standards</h2>
                     
                     <div class="alignment-note">
-                        Lesson 3.7's structured discussion format emphasizes collaborative meaning-making, synthesis of ideas across multiple learning experiences, and metacognitive reflection—core competencies for college and career readiness in communication and critical thinking.
+                        Lesson 3.7 transforms students' understanding of AI from a purely technical phenomenon to a complex socio-economic system. Students engage deeply with economic systems, labor practices, global inequality, civic responsibility, and ethical reasoning—all central to social studies education. This lesson exemplifies inquiry-based learning about contemporary global issues through examination of who does the work that makes AI function and under what conditions.
                     </div>
 
-                    <h3>Speaking and Listening Standards (Grades 9-10)</h3>
+                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
                     
                     <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1</div>
-                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners, building on others' ideas and expressing their own clearly and persuasively.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students engage in structured think-pair-share discussions about quality evaluation and context decisions, building on teammates' insights to develop shared understanding of the "editorial voice" and effective AI collaboration.</div>
+                        <span class="standard-code">D1.1.9-12</span>
+                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> The driving questions "Who does the work that makes AI intelligent?" and "Who benefits from AI development and who bears the costs?" represent central ideas in social studies: labor economics, global inequality, power structures, and civic responsibility in a technological age. Students examine how economic incentives, labor practices, and technological advancement intersect—core social studies themes.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.A</div>
-                        <div class="standard-description">Come to discussions prepared, having read and researched material under study; explicitly draw on that preparation by referring to evidence from texts and other research on the topic or issue to stimulate a thoughtful, well-reasoned exchange of ideas.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students come prepared with field journal entries from Lessons 3.5 and 3.6, explicitly referencing their documented observations and experiences to contribute specific, evidence-based insights to discussion.</div>
+                        <span class="standard-code">D1.2.9-12</span>
+                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts and ideas associated with a compelling question.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students explicitly grapple with competing perspectives on whether RLHF labor constitutes exploitation, who bears responsibility (companies, users, governments, workers themselves), what "fair" labor practices would look like, and whether individual choices can affect systemic problems. Discussion questions surface genuine disagreements about economic justice, technological progress, and moral responsibility.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.C</div>
-                        <div class="standard-description">Propel conversations by posing and responding to questions that relate the current discussion to broader themes or larger ideas; actively incorporate others into the discussion; and clarify, verify, or challenge ideas and conclusions.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students connect specific experiences from quality evaluation exercises to broader themes about editorial judgment, context, and effective human-AI collaboration, building on peers' contributions to deepen collective understanding.</div>
+                        <span class="standard-code">D1.5.9-12</span>
+                        <div class="standard-description">Determine the kinds of sources that will be helpful in answering compelling and supporting questions, taking into consideration multiple points of view represented in the sources, the types of sources available, and the potential uses of the sources.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students analyze data about wages, working conditions, and scale of RLHF labor across different countries and sources. They consider whose perspectives are represented (workers, companies, researchers, journalists) and what information would strengthen their analysis of labor practices. The lesson provides concrete data (wage tables, working conditions) from multiple sources that students must evaluate and synthesize.
+                        </div>
+                    </div>
+
+                    <h3>Dimension 2: Applying Disciplinary Concepts and Tools</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D2.Eco.1.9-12</span>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students directly examine economic incentives: AI companies maximize profits by outsourcing RLHF labor to low-wage countries; workers accept these jobs because they're the best available option; users benefit from "free" AI tools made possible by cheap labor; governments in developing countries may welcome jobs even at low wages. Students analyze how these incentives create a system with clear winners (tech companies, shareholders, users in wealthy countries) and losers (low-wage workers, potentially displaced knowledge workers).
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.1.D</div>
-                        <div class="standard-description">Respond thoughtfully to diverse perspectives, summarize points of agreement and disagreement, and, when warranted, qualify or justify their own views and understanding and make new connections in light of the evidence and reasoning presented.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students synthesize insights across multiple scenarios, identifying patterns and refining their understanding of how context affects quality evaluation based on peers' diverse experiences with different creative projects and topics.</div>
-                    </div>
-
-                    <h3>Writing Standards (Grades 9-10)</h3>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.W.9-10.10</div>
-                        <div class="standard-description">Write routinely over extended time frames (time for research, reflection, and revision) and shorter time frames (a single sitting or a day or two) for a range of tasks, purposes, and audiences.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Field journal reflection at the end of discussion requires students to synthesize insights from the conversation, writing metacognitively about their developing editorial voice and how their understanding has evolved.</div>
-                    </div>
-
-                    <h3>Reading Standards for Informational Text (Grades 9-10)</h3>
-
-                    <div class="standard-item">
-                        <div class="standard-code">CCSS.ELA-LITERACY.RI.9-10.2</div>
-                        <div class="standard-description">Determine a central idea of a text and analyze its development over the course of the text, including how it emerges and is shaped and refined by specific details.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students identify the central idea that editorial judgment—the "back of the mind voice"—develops through systematic practice and guides effective AI collaboration, tracing how this concept emerged across Lessons 3.3, 3.5, and 3.6.</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mississippi Standards -->
-            <div id="mississippi" class="standards-content">
-                <div class="standard-section">
-                    <h2>Mississippi College and Career Readiness Standards</h2>
-                    
-                    <div class="alignment-note">
-                        Lesson 3.7 develops collaborative discussion skills, metacognitive awareness, and synthesis thinking—essential competencies for Mississippi's college and career readiness goals in communication and critical thinking.
-                    </div>
-
-                    <h3>English Language Arts - Speaking and Listening (Grades 9-10)</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">SL.9-10.1</div>
-                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9-10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Structured think-pair-share format requires students to discuss their quality evaluation experiences, present findings to peers, and synthesize insights about editorial judgment and context across multiple learning activities.</div>
+                        <span class="standard-code">D2.Eco.2.9-12</span>
+                        <div class="standard-description">Use marginal benefits and marginal costs to construct an argument for or against an approach or solution to an economic issue.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Discussion questions require students to weigh costs and benefits: What would happen if RLHF workers earned higher wages? (Benefit: fairer compensation; Cost: higher AI tool prices, potentially fewer "free" services) Should companies invest more in worker benefits? (Benefit: better working conditions; Cost: reduced profits, potentially slower AI development) Students construct arguments using economic reasoning about trade-offs.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">SL.9-10.1.a</div>
-                        <div class="standard-description">Come to discussions prepared, having read and researched material under study; explicitly draw on that preparation by referring to evidence to stimulate a thoughtful, well-reasoned exchange of ideas.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students reference their field journal documentation from Lessons 3.5 and 3.6, providing specific examples of quality differences they observed and editorial decisions they made during creative work.</div>
+                        <span class="standard-code">D2.Eco.13.9-12</span>
+                        <div class="standard-description">Explain why advancements in technology and investments in capital goods and human capital increase economic growth and standards of living.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students examine a complex case: AI technological advancement depends on investment in human capital (RLHF workers) BUT may simultaneously threaten standards of living for knowledge workers. The "replacement paradox"—workers training AI that may eliminate their own jobs—challenges simplistic narratives about technology and economic growth. Students analyze who benefits from increased economic growth (tech companies, AI users) vs. whose standards of living may be threatened (RLHF workers, displaced knowledge workers).
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">SL.9-10.1.c</div>
-                        <div class="standard-description">Propel conversations by posing and responding to questions that relate the current discussion to broader themes or larger ideas.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students connect specific quality evaluation experiences to broader understanding of how context, audience, and purpose affect what constitutes "good" AI output, relating their observations to transferable principles of effective communication.</div>
-                    </div>
-
-                    <h3>English Language Arts - Writing (Grades 9-10)</h3>
-
-                    <div class="standard-item">
-                        <div class="standard-code">W.9-10.10</div>
-                        <div class="standard-description">Write routinely over extended time frames and shorter time frames for a range of discipline-specific tasks, purposes, and audiences.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Field journal reflections require students to articulate personal connections between discussion content and their own developing editorial judgment, synthesizing insights about the "back of the mind voice" that guides their AI collaboration.</div>
-                    </div>
-
-                    <h3>Career and Technical Education Standards</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">MS-CTE.1</div>
-                        <div class="standard-description">Demonstrate employability skills required by business and industry including communication, critical thinking, and adaptability.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Discussion develops professional communication skills—articulating reasoning with evidence, building on colleagues' ideas, and synthesizing diverse perspectives—essential for collaborative workplace environments.</div>
+                        <span class="standard-code">D2.Eco.14.9-12</span>
+                        <div class="standard-description">Analyze the role of comparative advantage in international trade of goods and services.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students examine how comparative advantage functions in the global RLHF labor market: countries with lower labor costs "specialize" in providing human feedback services, while wealthy countries focus on AI development and deployment. Discussion surfaces questions about whether this represents mutual benefit or exploitation—applying economic concepts to real-world labor practices.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">MS-CTE.3</div>
-                        <div class="standard-description">Apply technical skills and knowledge to solve real-world problems and develop strategies for future success.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students reflect on practical experiences with AI collaboration, identifying effective strategies for quality evaluation and iteration that transfer to professional contexts requiring human-technology partnership.</div>
+                        <span class="standard-code">D2.Civ.10.9-12</span>
+                        <div class="standard-description">Analyze the impact and the appropriate roles of personal interests and perspectives on the application of civic virtues, democratic principles, constitutional rights, and human rights.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Discussion questions directly address civic responsibility: Do AI users have ethical obligations regarding labor practices? Should governments regulate RLHF working conditions? What rights should global digital workers have? Students must consider their own role as AI users and future citizens in addressing (or perpetuating) labor exploitation, examining tensions between personal benefit (free AI tools) and democratic principles (fair labor practices, human rights).
+                        </div>
                     </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D2.Civ.14.9-12</span>
+                        <div class="standard-description">Analyze historical, contemporary, and emerging means of changing societies, promoting the common good, and protecting rights.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students explore potential mechanisms for change: corporate policy changes, government regulation, international labor standards, user advocacy, worker organizing. Discussion of "what would fair look like?" requires students to consider how societies can protect worker rights in a global digital economy, examining both individual and collective action possibilities.
+                        </div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D3.1.9-12</span>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students examine information about RLHF labor from multiple perspectives: wage data across countries, working conditions from worker accounts, company statements about labor practices, journalist investigations, researcher analysis. The lesson presents a comprehensive picture by synthesizing sources representing different viewpoints (workers, companies, users, analysts), helping students build evidence-based understanding.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D3.3.9-12</span>
+                        <div class="standard-description">Identify evidence that draws information from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students identify the fundamental inconsistency between public narratives ("AI is magical, autonomous intelligence") and reality ("AI requires massive human labor under problematic conditions"). This gap between perception and evidence strengthens students' understanding that technology development has hidden costs and invisible labor—revising naive assumptions about how AI works.
+                        </div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D4.1.9-12</span>
+                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Field journal reflections require students to construct arguments about ethical responsibilities, exploitation, and fairness using concrete evidence (wage data, working conditions, scale of workforce). Students must acknowledge complexity: workers choose these jobs (counterclaim) but choices may be constrained by circumstances (rebuttal). Discussion questions push students to defend positions while considering alternative perspectives and evidentiary limitations.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D4.2.9-12</span>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence (linear or non-linear), examples, and details with significant and pertinent information and data, while acknowledging the strengths and weaknesses of the explanation given its purpose.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students construct explanations of how RLHF functions as a labor system, tracing the sequence from AI companies needing human feedback → outsourcing to reduce costs → workers in lower-income countries accepting jobs → AI improvement → continued dependence on (but potential reduction of need for) human labor. Students acknowledge strengths of their analysis (clear economic incentives) and limitations (complexity of global systems, incomplete information about all companies' practices).
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">D4.6.9-12</span>
+                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems; instances of such problems in multiple contexts; and challenges and opportunities faced by those trying to address these problems over time and place.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students apply economic, political, ethical, and technological lenses to understand RLHF labor as a global problem with multiple causes (profit incentives, wage disparities, lack of regulation, technological dependencies). They examine this problem across contexts (different countries, different AI companies) and consider challenges faced by potential change-makers (workers have limited power, users benefit from status quo, regulation is difficult across borders, companies resist cost increases).
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -335,50 +361,89 @@
                     <h2>Colorado Academic Standards (CAS)</h2>
                     
                     <div class="alignment-note">
-                        Lesson 3.7 emphasizes synthesis thinking, collaborative knowledge construction, and metacognitive reflection—key competencies in Colorado's framework for preparing students for complex problem-solving and effective communication in college, career, and civic contexts.
+                        Lesson 3.7 now aligns with multiple subject areas within Colorado standards: Social Studies (Economics, Civics), Reading/Writing/Communicating, and Career Development. This interdisciplinary approach reflects Colorado's emphasis on preparing students to understand and participate in a complex, technology-driven global economy.
+                    </div>
+
+                    <h3>Social Studies - Economics (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SS.HS.2.1</span>
+                        <div class="standard-description">Analyze how economic choices made by individuals, businesses, and governments affect economic systems.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students analyze interconnected economic choices: AI companies choose to outsource RLHF labor to minimize costs; workers choose jobs based on available options; users choose to use AI tools (often free); governments choose whether to regulate these practices. Students examine how these choices create and maintain a global economic system with specific winners and losers, exploring ripple effects across the AI labor ecosystem.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SS.HS.2.2</span>
+                        <div class="standard-description">Evaluate how economic systems impact the standard of living of various groups.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Direct examination of how the global digital labor system impacts different groups: RLHF workers earn minimal wages with no benefits or security; AI companies and shareholders achieve massive profits; users in wealthy countries access powerful tools cheaply or free; potentially displaced knowledge workers face future economic uncertainty. Students evaluate whether this system improves or harms standards of living for various stakeholders.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SS.HS.2.3</span>
+                        <div class="standard-description">Analyze interdependence among individuals, businesses, governments, and communities through trade.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students examine interdependence in the AI labor system: companies depend on low-wage workers for essential feedback; workers depend on these jobs for income; users depend on this labor structure for accessible AI tools; communities in lower-income countries depend on digital labor opportunities even while facing exploitation risks. This complex web of interdependence illustrates global economic relationships in the digital age.
+                        </div>
+                    </div>
+
+                    <h3>Social Studies - Civics (High School)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SS.HS.1.1</span>
+                        <div class="standard-description">Analyze and practice rights, responsibilities, and duties of citizens in a representative democracy.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Discussion questions explicitly address civic responsibilities: What obligations do citizens/users have regarding labor practices behind their tools? Should democratic societies regulate global digital labor? How can informed citizens advocate for fair practices? Students grapple with their role as both consumers of AI and potential advocates for labor rights, examining tensions between personal benefit and civic responsibility.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SS.HS.1.2</span>
+                        <div class="standard-description">Analyze how public policy—domestic and foreign—is developed at local, state, and national levels.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students consider potential policy interventions: Should governments regulate wages/conditions for RLHF workers? Should there be international labor standards for digital work? Who has jurisdiction when companies in one country hire workers in another? Discussion explores challenges of developing effective policy for global digital labor—a contemporary civic issue with no simple solutions.
+                        </div>
                     </div>
 
                     <h3>Reading, Writing, and Communicating - High School</h3>
-                    
+
                     <div class="standard-item">
-                        <div class="standard-code">RWC.HS.1.1</div>
+                        <span class="standard-code">RWC.HS.1.1</span>
                         <div class="standard-description">Use critical thinking skills to analyze author's craft and make informed decisions about quality and effectiveness of text.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students develop metacognitive awareness of their analytical skills—the "editorial voice"—that enables them to evaluate quality systematically and make informed judgments about AI-generated content effectiveness.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students critically analyze informational text about RLHF labor, evaluating evidence, identifying perspectives, and distinguishing between public narratives ("AI is magical") and documented realities (massive human labor). They make informed decisions about credibility of sources and strength of claims, developing critical literacy about technology journalism and labor reporting.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">RWC.HS.1.3</div>
-                        <div class="standard-description">Interpret and evaluate meaning through analysis of organization, style, language, and context.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Discussion explicitly connects context decisions to quality evaluation, helping students understand how audience, purpose, and domain affect their assessment of what makes content effective and appropriate.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">RWC.HS.1.4</div>
-                        <div class="standard-description">Engage in collaborative discussions about grade-level topics and texts, building on others' ideas and clearly expressing their own.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Think-pair-share structure requires students to build on teammates' observations about quality and context, synthesizing individual experiences into collective understanding of effective AI collaboration principles.</div>
+                        <span class="standard-code">RWC.HS.3.1</span>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Field journal reflections require students to construct arguments about ethical questions (Is this exploitation? Who's responsible? What's fair?) using evidence from lesson content (wage data, working conditions, scale). Students must support claims with reasoning and acknowledge counterarguments, developing argumentative writing skills in the context of complex social issues.
+                        </div>
                     </div>
 
                     <h3>Career Development - High School</h3>
-                    
+
                     <div class="standard-item">
-                        <div class="standard-code">CD.HS.2.1</div>
-                        <div class="standard-description">Demonstrate effective communication skills essential for career success including written, verbal and digital communication.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students practice professional-level discussion skills—supporting claims with evidence, building on others' contributions, and articulating complex ideas clearly—while reflecting on communication strategies for effective AI collaboration.</div>
+                        <span class="standard-code">CD.HS.1.1</span>
+                        <div class="standard-description">Evaluate how technology affects personal, community and career choices.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students evaluate how AI technology creates new career opportunities (RLHF work) while potentially threatening existing careers (knowledge workers), examining the "replacement paradox" where workers train systems that may eliminate their jobs. Discussion of personal skills development (editorial judgment has economic value) occurs within context of understanding labor realities, helping students make informed career choices in a technology-driven economy.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">CD.HS.3.1</div>
-                        <div class="standard-description">Demonstrate critical thinking and problem-solving skills to make informed decisions.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students synthesize experiences across multiple lessons to develop informed understanding of how editorial judgment—systematic evaluation using specific criteria—enables effective decision-making in AI-assisted work.</div>
+                        <span class="standard-code">CD.HS.2.2</span>
+                        <div class="standard-description">Demonstrate understanding of global economic issues and their implications for careers.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students examine global labor markets, wage disparities, and economic interdependence as they affect digital work. Understanding that companies outsource RLHF labor globally to reduce costs helps students comprehend how globalization shapes career opportunities and challenges, preparing them to navigate an interconnected economy where geographic boundaries matter less but economic inequalities persist.
+                        </div>
                     </div>
 
-                    <h3>Social Studies - High School</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">SS.HS.1.1</div>
-                        <div class="standard-description">Analyze and evaluate sources and information for credibility, bias, accuracy, and relevance.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students develop frameworks for evaluating AI output systematically—assessing clarity, accuracy, completeness, and appropriateness—building transferable critical evaluation skills applicable to any information source.</div>
-                    </div>
                 </div>
             </div>
 
@@ -388,58 +453,165 @@
                     <h2>ISTE Standards for Students</h2>
                     
                     <div class="alignment-note">
-                        Lesson 3.7 develops students' capacity for metacognitive reflection on technology use, collaborative knowledge construction, and critical evaluation of digital tools—essential dimensions of empowered learning in technology-rich environments.
+                        Lesson 3.7 strengthens ISTE alignment by moving beyond surface-level technology use to critical examination of technology's human dimensions. Students develop digital citizenship, ethical reasoning, and systems thinking—essential for responsible participation in digital society.
                     </div>
 
                     <h3>1. Empowered Learner</h3>
-                    
+
                     <div class="standard-item">
-                        <div class="standard-code">1a. Articulate and set personal learning goals</div>
+                        <span class="standard-code">1a. Articulate and set personal learning goals</span>
                         <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them and reflect on the learning process itself to improve learning outcomes.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students engage in metacognitive reflection about their developing editorial judgment, articulating how their ability to evaluate AI output has evolved and identifying strategies that enhance their effectiveness with AI tools.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Field journal reflections require students to articulate how understanding RLHF labor changes their relationship with AI and their own skill development. Students set goals for informed, ethical technology use rather than naive consumption, understanding that effective AI collaboration requires both technical skills AND critical awareness of systems and labor.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">1b. Build networks and learn with others</div>
-                        <div class="standard-description">Students build networks and customize their learning environments in ways that support the learning process.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Through collaborative discussion, students build shared understanding by learning from peers' diverse experiences with quality evaluation and AI collaboration, constructing collective knowledge about effective prompting strategies.</div>
-                    </div>
-
-                    <div class="standard-item">
-                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <span class="standard-code">1c. Use technology to seek feedback</span>
                         <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Discussion centers on how students used AI-generated responses as feedback during iteration, learning to evaluate multiple options systematically and select content that best serves their creative or communicative goals.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students now understand that AI "feedback" is shaped by human workers' judgments under specific economic conditions. This deepens their use of technology for feedback—they understand whose labor and perspectives shape AI responses, enabling more critical evaluation of AI suggestions. Students develop nuanced understanding that technology is never neutral but always shaped by human decisions and power structures.
+                        </div>
+                    </div>
+
+                    <h3>2. Digital Citizen</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">2b. Engage in positive, safe, legal and ethical behavior</span>
+                        <div class="standard-description">Students engage in positive, safe, legal and ethical behavior when using technology, including social interactions online or when using networked devices.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Discussion directly addresses ethical dimensions of technology use: What does ethical AI use look like when you know about labor practices behind it? What responsibilities do users have? Students develop frameworks for ethical technology behavior that go beyond privacy/safety to consider economic justice, labor rights, and systemic impacts—essential digital citizenship for global society.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">2c. Demonstrate an understanding of digital identity</span>
+                        <div class="standard-description">Students demonstrate an understanding of and respect for the rights and obligations of using and sharing intellectual property.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students understand that their identity as AI users connects them to global labor practices—they're part of a system that both benefits from and potentially exploits workers worldwide. This expanded sense of digital identity includes recognition of one's role in technological ecosystems and consideration of how personal technology use affects others.
+                        </div>
                     </div>
 
                     <h3>3. Knowledge Constructor</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3b. Evaluate information sources</div>
-                        <div class="standard-description">Students evaluate the accuracy, perspective, credibility and relevance of information, media, data or other resources.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students reflect on their systematic evaluation of AI-generated content, discussing how they assessed clarity, accuracy, completeness, and appropriateness—developing transferable frameworks for evaluating any information source.</div>
-                    </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">3c. Curate information from digital resources</div>
-                        <div class="standard-description">Students curate information from digital resources using a variety of tools and methods to create collections of artifacts that demonstrate meaningful connections or conclusions.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students discuss their curation decisions during creative work—selecting and refining AI-generated content based on editorial judgment—demonstrating how systematic evaluation enables effective curation of digital resources.</div>
+                        <span class="standard-code">3d. Build knowledge by actively exploring real-world issues</span>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students engage with the real-world issue of global digital labor—examining wage data, working conditions, economic structures, and potential solutions. They develop understanding of how technology development intersects with labor economics, global inequality, and power dynamics. This is authentic inquiry into a contemporary issue affecting millions of workers and shaping the future of work.
+                        </div>
                     </div>
 
-                    <h3>6. Creative Communicator</h3>
-                    
+                    <h3>5. Computational Thinker</h3>
+
                     <div class="standard-item">
-                        <div class="standard-code">6c. Communicate complex ideas clearly</div>
-                        <div class="standard-description">Students communicate complex ideas clearly and effectively by creating or using a variety of digital objects such as visualizations, models or simulations.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students articulate the complex relationship between context, quality, and editorial judgment, explaining how these interconnected concepts shape effective AI collaboration and guide iterative improvement of digital content.</div>
+                        <span class="standard-code">5c. Break problems into component parts</span>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students decompose the AI development system into components: mathematical algorithms + human labor → AI responses. They identify key factors (profit incentives, wage disparities, worker choices, regulatory gaps) and their interactions. Discussion questions help students build mental models of how the RLHF labor system functions—who provides input, how decisions are made, what outcomes result—developing systems thinking about technology.
+                        </div>
                     </div>
 
                     <h3>7. Global Collaborator</h3>
-                    
+
                     <div class="standard-item">
-                        <div class="standard-code">7c. Contribute constructively to project teams</div>
-                        <div class="standard-description">Students contribute constructively to project teams, assuming various roles and responsibilities to work effectively toward a common goal.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Think-pair-share structure requires collaborative knowledge construction, with students assuming roles as both contributors of insights and active listeners who build on others' ideas to develop shared understanding.</div>
+                        <span class="standard-code">7d. Explore local and global issues</span>
+                        <div class="standard-description">Students explore local and global issues and use collaborative technologies to work with others to investigate solutions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students explore the global issue of RLHF labor spanning multiple countries and continents, examining how local conditions (wage levels, employment options, regulations) create a global labor market. Discussion of potential solutions requires considering multiple perspectives and stakeholders across geographic and economic boundaries—essential for global collaboration on shared challenges.
+                        </div>
                     </div>
+
+                </div>
+            </div>
+
+            <!-- Common Core -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - English Language Arts</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 3.7 strengthens Common Core ELA alignment through complex text analysis, evidence-based argumentation, collaborative discussion of substantive topics, and writing to examine and convey ideas. Students engage with informational text about labor practices and construct arguments about ethical questions—core ELA skills applied to meaningful content.
+                    </div>
+
+                    <h3>Reading Standards for Informational Text (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">RI.9-10.1</span>
+                        <div class="standard-description">Cite strong and thorough textual evidence to support analysis of what the text says explicitly as well as inferences drawn from the text.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students read informational text about RLHF labor (Sections B-F of lesson guide) and cite specific evidence in discussion and field journal reflections: wage data, working conditions, scale of workforce. They draw inferences about exploitation, power dynamics, and systemic issues from explicit information, supporting claims with textual evidence about labor practices.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">RI.9-10.3</span>
+                        <div class="standard-description">Analyze how the author unfolds an analysis or series of ideas or events, including the order in which the points are made, how they are introduced and developed, and the connections that are drawn between them.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> The lesson text deliberately unfolds from concrete revelation ("You just did real AI work") → data about who does this work and under what conditions → the bitter irony of replacement → hidden reality vs. public narrative. Students analyze this structure and how each section builds toward understanding the "AI = Mathematics + Human Labor" formula.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">RI.9-10.6</span>
+                        <div class="standard-description">Determine an author's point of view or purpose in a text and analyze how an author uses rhetoric to advance that point of view or purpose.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students identify how the lesson material presents a specific point of view: that AI development has hidden human costs that most people don't recognize. They analyze how evidence is marshaled (wage tables, working conditions, the "bitter irony" framing) to advance the argument that users should be critically aware of labor practices. Students consider what perspectives might be missing (company justifications, alternative viewpoints on global labor).
+                        </div>
+                    </div>
+
+                    <h3>Writing Standards (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">W.9-10.1</span>
+                        <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Field journal reflections require argumentative writing about complex ethical questions: Is RLHF labor exploitative? Who bears responsibility? What constitutes fair practices? Students construct claims, support them with evidence from lesson content (wages, conditions, scale), acknowledge counterarguments (workers choose these jobs, companies need to control costs), and use reasoning to defend positions—all elements of argumentative writing applied to substantive social/economic topics.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">W.9-10.4</span>
+                        <div class="standard-description">Produce clear and coherent writing in which the development, organization, and style are appropriate to task, purpose, and audience.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Field journal reflections require students to adapt writing to purpose (reflective analysis of ethical questions) and audience (teacher, potentially peers in future discussion). Students choose appropriate development strategies for complex topics—whether narrative ("how this changed my thinking"), analytical ("why this constitutes exploitation"), or argumentative ("what responsibilities users have").
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">W.9-10.9</span>
+                        <div class="standard-description">Draw evidence from literary or informational texts to support analysis, reflection, and research.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students draw evidence from informational text about RLHF labor to support their analysis of economic systems, reflection on their own technology use, and understanding of global labor practices. They integrate specific data (wage figures, working conditions) and concepts (replacement paradox, comparative advantage) into their writing, demonstrating ability to use source material to support thinking.
+                        </div>
+                    </div>
+
+                    <h3>Speaking and Listening (Grades 9-10)</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SL.9-10.1</span>
+                        <div class="standard-description">Initiate and participate effectively in a range of collaborative discussions with diverse partners on grades 9-10 topics, texts, and issues, building on others' ideas and expressing their own clearly and persuasively.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Three rounds of discussion (Initial Reactions, Ethics & Economics, Looking Forward) require students to collaborate in thinking through complex ethical questions. Think-Pair-Share format ensures all students participate. Discussion questions have no simple right answers, requiring students to build on others' ideas, consider multiple perspectives, and express positions persuasively using evidence. This is substantive collaborative discussion of genuine complexity.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SL.9-10.3</span>
+                        <div class="standard-description">Evaluate a speaker's point of view, reasoning, and use of evidence and rhetoric, assessing the stance, premises, links among ideas, word choice, points of emphasis, and tone.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> During whole-class discussion, students listen to peers' arguments about exploitation, responsibility, and fairness. They evaluate reasoning (Does this person's argument hold up? What evidence supports it? What counterarguments exist?) and consider how perspectives differ based on underlying assumptions and values. Students practice critical listening alongside speaking.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">SL.9-10.4</span>
+                        <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning and the organization, development, substance, and style are appropriate to purpose, audience, and task.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students present their thinking about RLHF labor in discussion, organizing arguments logically and supporting claims with evidence. The complexity of the topic requires clear explanation—students must help listeners follow reasoning about economic systems, ethical responsibilities, and global inequality. Informal discussion context allows practice of presenting complex ideas conversationally yet coherently.
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
@@ -449,125 +621,111 @@
                     <h2>CSTA K-12 Computer Science Standards</h2>
                     
                     <div class="alignment-note">
-                        Lesson 3.7 develops critical reflection on human-AI collaboration, emphasizing metacognitive awareness of how humans and computational systems work together effectively—essential understanding for thoughtful participation in increasingly AI-integrated contexts.
+                        While Lesson 3.7 focuses on social/economic implications rather than technical CS concepts, it strengthens critical standards around impacts of computing, ethical responsibilities, and understanding computing's role in society—essential for comprehensive computer science education.
                     </div>
 
-                    <h3>Impacts of Computing</h3>
-                    
+                    <h3>Impacts of Computing (High School)</h3>
+
                     <div class="standard-item">
-                        <div class="standard-code">3A-IC-24</div>
+                        <span class="standard-code">3A-IC-24</span>
                         <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Discussion explores how AI collaboration changes creative and professional practices, with students reflecting on the evolving relationship between human expertise (editorial judgment) and computational capability (AI generation).</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students directly evaluate computing's impacts: Personal (their own AI use depends on others' labor), Ethical (questions about exploitation and responsibility), Social (who benefits and who loses), Economic (wage disparities, global labor markets), Cultural (whose values shape AI). This comprehensive evaluation of computing's impacts is exactly what this standard requires, examining real consequences of AI development on human lives and societies.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">3B-IC-25</div>
+                        <span class="standard-code">3A-IC-25</span>
+                        <div class="standard-description">Test and refine computational artifacts to reduce bias and equity deficits.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students understand that AI artifacts are shaped by RLHF workers' judgments—and whose labor does this work affects what biases and perspectives AI reflects. Discussion question "Whose voices matter?" directly addresses how labor practices create equity issues: if most workers are in specific countries earning low wages, whose cultural perspectives and values dominate AI? This understanding of how labor structures affect AI equity prepares students for bias mitigation work.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3A-IC-29</span>
+                        <div class="standard-description">Explain the privacy concerns related to the collection and generation of data through automated processes that may not be evident to users.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students discover a different kind of hidden process: the human labor behind AI responses. Just as users often don't understand what data is collected, most users don't understand that their AI interactions depend on low-wage workers evaluating outputs. This parallel understanding—that computing processes hide significant realities from users—builds critical awareness about technology transparency.
+                        </div>
+                    </div>
+
+                    <div class="standard-item">
+                        <span class="standard-code">3B-IC-25</span>
                         <div class="standard-description">Evaluate computational artifacts to maximize their beneficial effects and minimize harmful effects on society.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students discuss systematic approaches to evaluating AI-generated content, developing understanding that effective use of AI requires human judgment to assess quality, appropriateness, and potential impacts rather than accepting outputs uncritically.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students evaluate AI systems considering both beneficial effects (powerful tools, knowledge access) and harmful effects (labor exploitation, economic inequality, potential job displacement). Discussion of "what would fair look like?" engages students in thinking about how AI development could maximize benefits while minimizing harm—exactly the kind of critical evaluation computer scientists need.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">3B-IC-27</div>
+                        <span class="standard-code">3B-IC-27</span>
                         <div class="standard-description">Predict how computational innovations that have revolutionized aspects of our culture might evolve.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Reflection on the "editorial voice" addresses how human roles evolve in AI-integrated work—from content creators to curators and directors—anticipating future collaboration patterns between humans and AI systems.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Discussion question about automation paradox asks students to predict: "What happens as AI gets better at evaluating itself? Will humans always be needed for this work?" Students consider how the AI innovation might evolve and what that means for RLHF workers, displaced knowledge workers, and future of human-AI collaboration. This forward-thinking analysis of computing innovation evolution is essential CS literacy.
+                        </div>
                     </div>
 
-                    <h3>Algorithms & Programming</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">3B-AP-21</div>
-                        <div class="standard-description">Develop and use a series of test cases to verify that a program performs according to its design specifications.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students reflect on using evaluation criteria (test cases) to systematically assess whether AI output meets their specifications for clarity, accuracy, completeness, and appropriateness—paralleling software testing methodologies.</div>
-                    </div>
                 </div>
             </div>
 
-            <!-- C3 Framework -->
-            <div id="c3" class="standards-content">
+            <!-- Career Standards -->
+            <div id="career" class="standards-content">
                 <div class="standard-section">
-                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    <h2>Career and Technical Education Standards</h2>
                     
                     <div class="alignment-note">
-                        Lesson 3.7's inquiry-based discussion approach aligns with C3's emphasis on developing questions, evaluating sources, and communicating conclusions—essential civic competencies for informed participation in technology-integrated society.
+                        Lesson 3.7 provides essential career readiness by helping students understand how technology affects work, what skills have economic value, and how to navigate ethical dimensions of technology careers. This prepares students for informed career decisions in a rapidly changing economy.
                     </div>
 
-                    <h3>Dimension 1: Developing Questions and Planning Inquiries</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D1.1.9-12</div>
-                        <div class="standard-description">Explain how a question represents key ideas in the field.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> The discussion question "How does context affect quality?" represents key ideas about communication effectiveness, audience awareness, and strategic decision-making—central competencies for civic and professional communication.</div>
-                    </div>
+                    <h3>Career Development Standards</h3>
 
                     <div class="standard-item">
-                        <div class="standard-code">D1.2.9-12</div>
-                        <div class="standard-description">Explain points of agreement and disagreement experts have about interpretations and applications of disciplinary concepts and ideas associated with a compelling question.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students explore how quality criteria vary across domains while identifying universal principles—some evaluation standards (clarity, accuracy) transfer broadly while others (technical depth, creative style) depend on context and purpose.</div>
-                    </div>
-
-                    <h3>Dimension 2: Applying Disciplinary Concepts and Tools</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D2.Eco.1.9-12</div>
-                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Discussion addresses tradeoffs in AI collaboration—efficiency versus control, speed versus quality—helping students understand how technological choices involve weighing costs and benefits in personal and professional contexts.</div>
-                    </div>
-
-                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D3.1.9-12</div>
-                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students share diverse experiences with quality evaluation across different creative projects and topics, gathering multiple perspectives to build comprehensive understanding of how context shapes assessment of content effectiveness.</div>
+                        <span class="standard-code">MS-CTE.1</span>
+                        <div class="standard-description">Demonstrate employability skills required by business and industry including communication, critical thinking, and adaptability.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students develop critical thinking about labor economics and technology's impact on work—essential employability skill. They learn that editorial judgment (the skill they're developing) has economic value AND that work contexts matter: same skill can mean well-compensated creative work or low-wage digital labor depending on economic structures. This sophisticated understanding prepares students to evaluate career opportunities critically.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">D3.3.9-12</div>
-                        <div class="standard-description">Identify evidence that draws information from multiple sources to detect inconsistencies in evidence in order to revise or strengthen claims.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students synthesize observations from Lessons 3.5 and 3.6, identifying patterns and refining their understanding of editorial judgment based on accumulated evidence from multiple evaluation experiences and creative applications.</div>
-                    </div>
-
-                    <h3>Dimension 4: Communicating Conclusions and Taking Informed Action</h3>
-                    
-                    <div class="standard-item">
-                        <div class="standard-code">D4.1.9-12</div>
-                        <div class="standard-description">Construct arguments using precise and knowledgeable claims, with evidence from multiple sources, while acknowledging counterclaims and evidentiary weaknesses.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students construct arguments about what makes AI output effective using evidence from their documented experiences, acknowledging that quality criteria vary by context while identifying universal principles of good communication.</div>
+                        <span class="standard-code">MS-CTE.3</span>
+                        <div class="standard-description">Apply technical skills and knowledge to solve real-world problems and develop strategies for future success.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students apply knowledge about AI systems and labor practices to understand real-world problem of technology-driven economic inequality. Discussion of "what would fair look like?" engages students in developing strategies—whether as future workers, managers, policymakers, or informed citizens—for addressing labor challenges in technology industries. This is career preparation beyond job-specific skills to strategic thinking about work and industry.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">D4.6.9-12</div>
-                        <div class="standard-description">Use disciplinary and interdisciplinary lenses to understand the characteristics and causes of local, regional, and global problems.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Interdisciplinary discussion draws on experiences across multiple domains (creative writing, various knowledge topics), helping students understand how evaluation frameworks function across contexts—developing transferable analytical capabilities.</div>
+                        <span class="standard-code">MS-CTE.5</span>
+                        <div class="standard-description">Understand the role of technology in career success and demonstrate appropriate use of technology in career settings.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students understand technology's complex role in careers: AI creates opportunities (RLHF work, AI-assisted creative work) while threatening others (knowledge workers potentially displaced). The "replacement paradox" illustrates that technology's impact on career success is not straightforward—requiring workers to adapt, learn new skills, and think strategically about their career paths in technology-integrated industries.
+                        </div>
+                    </div>
+
+                    <h3>Business and Technology Standards</h3>
+
+                    <div class="standard-item">
+                        <span class="standard-code">BUS.HS.1</span>
+                        <div class="standard-description">Analyze how global competition impacts business decisions.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> Students analyze how global competition drives AI companies to minimize labor costs by outsourcing RLHF work to lower-wage countries. They understand business decision-making in competitive markets: companies facing pressure to develop AI quickly and cheaply make labor decisions that maximize profit while minimizing costs. This real-world example of global competition's impact prepares students for business realities.
+                        </div>
                     </div>
 
                     <div class="standard-item">
-                        <div class="standard-code">D4.7.9-12</div>
-                        <div class="standard-description">Assess options for individual and collective action to address local, regional, and global problems by engaging in self-reflection, strategy identification, and complex causal reasoning.</div>
-                        <div class="lesson-mapping"><strong>Lesson 3.7 Alignment:</strong> Students engage in metacognitive self-reflection about their developing editorial judgment, identifying effective strategies for AI collaboration and reasoning about how systematic evaluation enables better decision-making in technology-integrated contexts.</div>
+                        <span class="standard-code">BUS.HS.3</span>
+                        <div class="standard-description">Evaluate ethical dilemmas that arise in business contexts.</div>
+                        <div class="lesson-mapping">
+                            <strong>Lesson 3.7 Alignment:</strong> The entire lesson is a case study in business ethics: Is it ethical to pay workers in Kenya $2/hour for skilled cognitive labor? Do companies have obligations to workers who train systems that might replace human labor? What balance between profit maximization and labor fairness is appropriate? Students practice ethical reasoning in authentic business context—essential preparation for professional careers where they'll face similar dilemmas.
+                        </div>
                     </div>
+
                 </div>
             </div>
 
-        </div><!-- End content -->
-    </div><!-- End container -->
-
-    <script>
-        function showStandards(value) {
-            // Hide all standards content
-            const allContent = document.querySelectorAll('.standards-content');
-            allContent.forEach(content => {
-                content.classList.remove('active');
-            });
-            
-            // Show selected standards
-            if (value) {
-                const selectedContent = document.getElementById(value);
-                if (selectedContent) {
-                    selectedContent.classList.add('active');
-                }
-            }
-        }
-    </script>
+        </div>
+    </div>
 </body>
 </html>
